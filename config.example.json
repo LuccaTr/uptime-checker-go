@@ -1,0 +1,5 @@
+[
+  { "name": "google", "url": "https://www.google.com" },
+  { "name": "github-api", "url": "https://api.github.com", "timeout_ms": 3000 },
+  { "name": "httpbin-204", "url": "https://httpbin.org/status/204", "expected_status": 204 }
+]
