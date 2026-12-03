@@ -1,31 +1,31 @@
 # uptime-checker-go
 
-CLI em Go que verifica se uma lista de endpoints HTTP está no ar, de forma concorrente.
-Útil para rodar em um cron, em um pipeline de CI ou como um "smoke test" depois de um deploy.
+A Go CLI that concurrently checks whether a list of HTTP endpoints is up.
+Handy in a cron job, in a CI pipeline, or as a smoke test after a deploy.
 
-## Funcionalidades
+## Features
 
-- Checagens concorrentes com limite de workers (goroutines + semáforo)
-- Timeout e status HTTP esperado configuráveis por endpoint
-- Saída em tabela com status, código HTTP e latência
-- **Exit code 1** se algum endpoint estiver fora do ar (fácil de integrar com alertas e CI)
-- Modo contínuo com `-interval`
-- Testes com `httptest` e CI no GitHub Actions
+- Concurrent checks with a worker limit (goroutines + semaphore)
+- Per-endpoint timeout and expected HTTP status
+- Table output with status, HTTP code and latency
+- **Exit code 1** if any endpoint is down (easy to wire into alerts and CI)
+- Continuous mode with `-interval`
+- Tests with `httptest` and CI on GitHub Actions
 
-## Como usar
+## Usage
 
 ```bash
 cp config.example.json config.json
 go run . -config config.json
 ```
 
-Rodando em loop a cada 30 segundos:
+Run in a loop every 30 seconds:
 
 ```bash
 go run . -config config.json -interval 30s
 ```
 
-Exemplo de saída:
+Example output:
 
 ```
 [2026-12-03T10:00:00Z]
@@ -36,33 +36,33 @@ httpbin-204  UP      204   310ms    -
 3/3 up
 ```
 
-## Configuração
+## Configuration
 
 ```json
 [
-  { "name": "api", "url": "https://minha-api.com/health", "expected_status": 200, "timeout_ms": 3000 }
+  { "name": "api", "url": "https://my-api.example.com/health", "expected_status": 200, "timeout_ms": 3000 }
 ]
 ```
 
-| Campo             | Padrão | Descrição                         |
-|-------------------|--------|-----------------------------------|
-| `name`            | —      | Nome exibido no relatório         |
-| `url`             | —      | URL a ser verificada (GET)        |
-| `expected_status` | `200`  | Código HTTP considerado "UP"      |
-| `timeout_ms`      | `5000` | Tempo máximo de espera da resposta |
+| Field             | Default | Description                     |
+|-------------------|---------|---------------------------------|
+| `name`            | —       | Name shown in the report        |
+| `url`             | —       | URL to check (GET)              |
+| `expected_status` | `200`   | HTTP status considered "UP"     |
+| `timeout_ms`      | `5000`  | Maximum time to wait for a reply |
 
-## Testes
+## Tests
 
 ```bash
 go test -race ./...
 ```
 
-## Estrutura
+## Layout
 
 ```
 .
-├── main.go              # CLI: flags, leitura do config e saída
+├── main.go              # CLI: flags, config loading and output
 └── checker/
-    ├── checker.go       # lógica de checagem concorrente
+    ├── checker.go       # concurrent check logic
     └── checker_test.go
 ```
